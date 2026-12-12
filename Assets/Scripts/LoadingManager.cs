@@ -57,8 +57,20 @@ public class LoadingManager : MonoBehaviour
     {
         yield return null; // Let Unity render one frame
 
-        yield return new WaitForSeconds(10f);
+        const float duration = 10f;
+        float elapsed = 0f;
+        loadingText.text = "0%";
 
+        while (elapsed < duration)
+        {
+            int progress = Mathf.RoundToInt(Mathf.Clamp01(elapsed / duration) * 100f);
+            loadingText.text = $"{progress}%";
+            yield return null;
+            elapsed += Time.deltaTime;
+        }
+
+        loadingText.text = "100%";
+        yield return null;
         loadingCanvas.enabled = false;
     }
 
@@ -66,7 +78,7 @@ public class LoadingManager : MonoBehaviour
     IEnumerator LoadSceneAsync(string sceneName)
     {
         loadingCanvas.enabled = true;
-        loadingText.text = "Loading... 0%";
+        loadingText.text = "0%";
 
         yield return new WaitForSeconds(1f); // let Unity render the loading UI, or else it will pop-up and leave immediately lol
 
@@ -75,11 +87,11 @@ public class LoadingManager : MonoBehaviour
         while (!operation.isDone)
         {
             int progress = Mathf.RoundToInt(Mathf.Clamp01(operation.progress / 0.9f) * 100f);
-            loadingText.text = $"Loading... {progress}%";
+            loadingText.text = $"{progress}%";
             yield return null;
         }
 
-        loadingText.text = "Loading... 100%";
+        loadingText.text = "100%";
         loadingCanvas.enabled = false;
     }
 

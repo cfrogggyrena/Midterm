@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 1faaa2f53e7594f1d9d2ac3a7ab611e0
+guid: c1c855353bfbc43d6943e62ff283e214
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6702395427619100795
-    second: joystick_circle_pad_a_0
+      213: 6420459372876094718
+    second: cheese_bg_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,23 +115,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: joystick_circle_pad_a_0
+      name: cheese_bg_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 256
-        height: 256
+        width: 2901
+        height: 2982
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b78507f6121b30d50800000000000000
-      internalID: 6702395427619100795
+      spriteID: efc5b1758cd0a1950800000000000000
+      internalID: 6420459372876094718
       vertices: []
       indices: 
       edges: []
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 2e7de8ae06dbe4f279dbee1459359635
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      joystick_circle_pad_a_0: 6702395427619100795
+      cheese_bg_0: 6420459372876094718
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
