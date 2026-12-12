@@ -1713,6 +1713,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoadingManager
   loadingCanvas: {fileID: 2045297112}
+  loadingText: {fileID: 1102352366}
 --- !u!4 &1388013387
 Transform:
   m_ObjectHideFlags: 0

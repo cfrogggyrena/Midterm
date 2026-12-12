@@ -9,6 +9,7 @@ public class LoadingManager : MonoBehaviour
 {
     //var for canvas loading
     public Canvas loadingCanvas;
+    public TMP_Text loadingText;
 
     //private var for the instance
     private static LoadingManager instance;
@@ -65,6 +66,7 @@ public class LoadingManager : MonoBehaviour
     IEnumerator LoadSceneAsync(string sceneName)
     {
         loadingCanvas.enabled = true;
+        loadingText.text = "Loading... 0%";
 
         yield return new WaitForSeconds(1f); // let Unity render the loading UI, or else it will pop-up and leave immediately lol
 
@@ -72,9 +74,12 @@ public class LoadingManager : MonoBehaviour
 
         while (!operation.isDone)
         {
+            int progress = Mathf.RoundToInt(Mathf.Clamp01(operation.progress / 0.9f) * 100f);
+            loadingText.text = $"Loading... {progress}%";
             yield return null;
         }
 
+        loadingText.text = "Loading... 100%";
         loadingCanvas.enabled = false;
     }
 
