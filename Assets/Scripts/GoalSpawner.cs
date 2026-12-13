@@ -8,29 +8,20 @@ public class GoalSpawner : MonoBehaviour
     [Header("Goal Settings")]
     public GameObject goalPrefab;
 
-
     [Min(0f)]
     public float spawnHeight = 0.5f;
 
-
     [Header("Spawn Safety")]
     [Min(0.1f)]
-    public float clearanceRadius = 1f;
-
-
-    [Min(1)]
-    public int maxSpawnAttempts = 100;
+    public float clearanceRadius = 0.75f;
 
     public LayerMask obstacleLayers;
 
-
-    [Header("Player Distance")]
+    [Header("Player Settings")]
     public Transform player;
-
 
     [Min(0f)]
     public float minimumPlayerDistance = 10f;
-
 
     [Header("Generation")]
     public bool spawnOnStart = true;
@@ -45,109 +36,145 @@ public class GoalSpawner : MonoBehaviour
         }
     }
 
-
-    [ContextMenu("Spawn Goal")]
     public void SpawnGoal()
     {
-        if (mazeGenerator == null || goalPrefab == null)
+        if (mazeGenerator == null)
         {
-            Debug.LogWarning(
-                "MazeGoalSpawner: Assign MazeGenerator and Goal Prefab."
-            );
-
+            Debug.LogError("Goal Spawner: MazeGenerator is missing!");
             return;
         }
 
-        Transform generatedMaze =
+        if (goalPrefab == null)
+        {
+            Debug.LogError("Goal Spawner: Goal Prefab is missing!");
+            return;
+        }
+
+        Transform maze =
             mazeGenerator.transform.Find("Generated Maze");
 
-        if (generatedMaze == null)
+        if (maze == null)
         {
-            Debug.LogWarning(
-                "MazeGoalSpawner: Generate the maze before spawning the goal."
+            Debug.LogError(
+                "Goal Spawner: Generated Maze was not found!"
             );
-
             return;
         }
 
-        // remove the previous goal
-        if (currentGoal != null)
+        Transform mazeFloor = maze.Find("Maze Floor");
+        Renderer floorRenderer = mazeFloor != null
+            ? mazeFloor.GetComponent<Renderer>()
+            : null;
+
+        if (floorRenderer == null)
         {
-            if (Application.isPlaying)
-                Destroy(currentGoal);
-            else
-                DestroyImmediate(currentGoal);
+            Debug.LogError(
+                "Goal Spawner: Maze Floor renderer was not found!"
+            );
+            return;
         }
 
-        // Try random cells until a safe location is found P
-        for (int attempt = 0; attempt < maxSpawnAttempts; attempt++)
+        Bounds floorBounds = floorRenderer.bounds;
+        int width = mazeGenerator.width;
+        int height = mazeGenerator.height;
+        float cellWidth = floorBounds.size.x / width;
+        float cellDepth = floorBounds.size.z / height;
+
+        // build a list of valid spawn locations
+        System.Collections.Generic.List<Vector3> validPositions =
+            new System.Collections.Generic.List<Vector3>();
+
+        for (int x = 0; x < width; x++)
         {
-            //plsss work stupid randomizer
-            int randomX = Random.Range(0, mazeGenerator.width);
-            int randomZ = Random.Range(0, mazeGenerator.height);
-
-
-            // calculate the center of the chosen maze cell.
-            Vector3 localPosition = new Vector3(
-                (randomX + 0.5f) * mazeGenerator.cellSize,
-                spawnHeight,
-                (randomZ + 0.5f) * mazeGenerator.cellSize
-            );
-
-            Vector3 spawnPosition =
-                mazeGenerator.transform.TransformPoint(localPosition);
-
-            // check distance from player 
-            if (player != null)
+            for (int z = 0; z < height; z++)
             {
-                Vector3 playerFlat = player.position;
-                Vector3 spawnFlat = spawnPosition;
+                Vector3 worldPosition = new Vector3(
+                    floorBounds.min.x + (x + 0.5f) * cellWidth,
+                    floorBounds.max.y + spawnHeight,
+                    floorBounds.min.z + (z + 0.5f) * cellDepth
+                );
 
-                playerFlat.y = 0f;
-                spawnFlat.y = 0f;
+                // Check distance from player
+                if (player != null)
+                {
+                    Vector3 a = player.position;
+                    Vector3 b = worldPosition;
 
-                if (Vector3.Distance(playerFlat, spawnFlat)
-                    < minimumPlayerDistance)
+                    a.y = 0f;
+                    b.y = 0f;
+
+                    if (Vector3.Distance(a, b) <
+                        minimumPlayerDistance)
+                    {
+                        continue;
+                    }
+                }
+
+                // Check if a wall overlaps the spawn location.
+                bool blocked = Physics.CheckSphere(
+                    worldPosition,
+                    clearanceRadius,
+                    obstacleLayers,
+                    QueryTriggerInteraction.Ignore
+                );
+
+                if (blocked)
                 {
                     continue;
                 }
+
+                validPositions.Add(worldPosition);
             }
+        }
 
-            // check if the location overlaps walls or obstacles (my object spawned in a wall the first time lol)
-            bool blocked = Physics.CheckSphere(
-                spawnPosition,
-                clearanceRadius,
-                obstacleLayers,
-                QueryTriggerInteraction.Ignore
+        if (validPositions.Count == 0)
+        {
+            Debug.LogError(
+                "Goal Spawner: No valid spawn locations found!"
             );
-
-            if (blocked)
-            {
-                continue;
-            }
-
-            // valid position found
-            currentGoal = Instantiate(
-                goalPrefab,
-                spawnPosition,
-                Quaternion.identity,
-                generatedMaze
-            );
-
-            currentGoal.name = "Maze Goal";
-
-            //check if spawned
-            Debug.Log(
-                "Goal spawned successfully at cell: "
-                + randomX + ", " + randomZ
-            );
-
             return;
         }
 
-        //in case it tries to spawn inside a wall again 
-        Debug.LogWarning(
-            "MazeGoalSpawner: Couldnt find a safe spawn location"
+        int randomIndex = Random.Range(0, validPositions.Count);
+        Vector3 spawnPosition = validPositions[randomIndex];
+
+        if (currentGoal != null)
+        {
+            Destroy(currentGoal);
+        }
+
+        currentGoal = Instantiate(
+            goalPrefab,
+            spawnPosition,
+            Quaternion.identity,
+            maze
         );
+        currentGoal.name = "Maze Goal";
+
+        GoalTrigger goalTrigger = currentGoal.GetComponent<GoalTrigger>();
+        if (goalTrigger == null)
+        {
+            goalTrigger = currentGoal.AddComponent<GoalTrigger>();
+        }
+
+        goalTrigger.gameManager = FindAnyObjectByType<GameManager>();
+        if (goalTrigger.gameManager == null)
+        {
+            Debug.LogError(
+                "Goal Spawner: GameManager was not found; the goal cannot complete the level.",
+                currentGoal
+            );
+        }
+
+        if (currentGoal.GetComponent<Collider>() == null)
+        {
+            SphereCollider sphereCollider = currentGoal.AddComponent<SphereCollider>();
+            sphereCollider.radius = clearanceRadius;
+        }
+
+        foreach (Collider goalCollider in currentGoal.GetComponentsInChildren<Collider>())
+        {
+            goalCollider.isTrigger = true;
+        }
     }
 }
