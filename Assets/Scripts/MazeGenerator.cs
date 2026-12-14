@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.ProBuilder;
 using System.Collections.Generic;
+using Unity.AI.Navigation;
+
 
 public class MazeGenerator : MonoBehaviour
 {
@@ -31,6 +33,10 @@ public class MazeGenerator : MonoBehaviour
 
     private Cell[,] cells;
     private Transform mazeParent;
+
+
+    //navmesh
+    public NavMeshSurface navMeshSurface;
 
     private class Cell
     {
@@ -337,5 +343,10 @@ public class MazeGenerator : MonoBehaviour
         }
 
         obj.SetActive(true);
+
+        if (navMeshSurface != null)
+        {
+            navMeshSurface.BuildNavMesh();
+        }
     }
 }
