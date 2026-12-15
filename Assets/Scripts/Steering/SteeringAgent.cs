@@ -228,10 +228,7 @@ public class SteeringAgent : MonoBehaviour
             {
                 if (characterController != null)
                 {
-                    //characterController.Move(velocity * Time.deltaTime);
-                    CollisionFlags flags = characterController.Move(velocity * Time.deltaTime);
-
-                    UnityEngine.Debug.Log(flags);
+                    characterController.Move(velocity * Time.deltaTime);
                 }
                 else
                 {

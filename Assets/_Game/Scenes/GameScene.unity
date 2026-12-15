@@ -15801,6 +15801,7 @@ MonoBehaviour:
   randomSeed: 1
   seed: 12345
   extraConnections: 0.08
+  navMeshSurface: {fileID: 0}
 --- !u!4 &272063459
 Transform:
   m_ObjectHideFlags: 0
@@ -91113,15 +91114,9 @@ MonoBehaviour:
   mouseClicked: 0
   checkMouseClick: 1
   arrivalRadius: 0.75
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  detectionDistance: 2
-  avoidanceStrength: 3
-  wallClearance: 0.4
   useNavMeshPath: 1
-  pathUpdateInterval: 0.3
   waypointRadius: 0.5
+  pathUpdateInterval: 0.3
   wanderDistance: 2
   wanderRadius: 1
   wanderJitter: 2
@@ -91144,15 +91139,9 @@ MonoBehaviour:
   mouseClicked: 0
   checkMouseClick: 1
   arrivalRadius: 0.75
-  obstacleLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  detectionDistance: 2
-  avoidanceStrength: 3
-  wallClearance: 0.4
   useNavMeshPath: 1
-  pathUpdateInterval: 0.3
   waypointRadius: 0.5
+  pathUpdateInterval: 0.3
 --- !u!114 &1342196677
 MonoBehaviour:
   m_ObjectHideFlags: 0

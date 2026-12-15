@@ -28,6 +28,19 @@ public partial class SeekAction : Action
 
     protected override Status OnStart()
     {
+        BehaviorGraphAgent behaviorGraphAgent =
+            GameObject.GetComponent<BehaviorGraphAgent>();
+
+        if (behaviorGraphAgent == null ||
+            !behaviorGraphAgent.GetVariable("Self", out Self) ||
+            !behaviorGraphAgent.GetVariable("WanderCentre", out WanderCentre) ||
+            !behaviorGraphAgent.GetVariable("ArrivalRadius", out ArrivalRadius) ||
+            !behaviorGraphAgent.GetVariable("Steering_State", out Steering_State))
+        {
+            Debug.LogError("Seek: Required blackboard variables are missing.");
+            return Status.Failure;
+        }
+
         if (Self.Value == null || WanderCentre.Value == null)
         {
             Debug.LogError("Seek: Self or WanderCentre is missing.");
@@ -67,6 +80,7 @@ public partial class SeekAction : Action
         seekBehaviour.arrivalRadius = ArrivalRadius.Value;
 
         steeringAgent.reachedGoal = false;
+        Steering_State.Value = Steering_States.Seek;
 
         Debug.Log("NPC State: SEEK");
 

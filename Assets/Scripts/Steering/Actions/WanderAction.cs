@@ -30,6 +30,19 @@ public partial class WanderAction : Action
 
     protected override Status OnStart()
     {
+        BehaviorGraphAgent behaviorGraphAgent =
+            GameObject.GetComponent<BehaviorGraphAgent>();
+
+        if (behaviorGraphAgent == null ||
+            !behaviorGraphAgent.GetVariable("Self", out Self) ||
+            !behaviorGraphAgent.GetVariable("WanderCentre", out WanderCentre) ||
+            !behaviorGraphAgent.GetVariable("MaxWanderDistance", out MaxWanderDistance) ||
+            !behaviorGraphAgent.GetVariable("Steering_State", out Steering_State))
+        {
+            Debug.LogError("Wander: Required blackboard variables are missing.");
+            return Status.Failure;
+        }
+
         if (Self.Value == null || WanderCentre.Value == null)
         {
             Debug.LogError("Wander: Self or WanderCentre is missing.");
@@ -68,6 +81,7 @@ public partial class WanderAction : Action
         seekBehaviour.enabled = false;
 
         steeringAgent.reachedGoal = false;
+        Steering_State.Value = Steering_States.Wander;
 
         Debug.Log("NPC State: WANDER");
 

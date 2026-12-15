@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Behavior;
 
 public class GoalSpawner : MonoBehaviour
 {
@@ -151,6 +152,8 @@ public class GoalSpawner : MonoBehaviour
         );
         currentGoal.name = "Maze Goal";
 
+        SetSteeringAgentsTarget(currentGoal);
+
         GoalTrigger goalTrigger = currentGoal.GetComponent<GoalTrigger>();
         if (goalTrigger == null)
         {
@@ -175,6 +178,40 @@ public class GoalSpawner : MonoBehaviour
         foreach (Collider goalCollider in currentGoal.GetComponentsInChildren<Collider>())
         {
             goalCollider.isTrigger = true;
+        }
+    }
+
+    private void SetSteeringAgentsTarget(GameObject goal)
+    {
+        SteeringAgent[] steeringAgents =
+            FindObjectsByType<SteeringAgent>();
+
+        foreach (SteeringAgent steeringAgent in steeringAgents)
+        {
+            BehaviorGraphAgent behaviorGraphAgent =
+                steeringAgent.GetComponent<BehaviorGraphAgent>();
+
+            if (behaviorGraphAgent == null)
+            {
+                Debug.LogError(
+                    "Goal Spawner: A SteeringAgent is missing its BehaviorGraphAgent.",
+                    steeringAgent
+                );
+                continue;
+            }
+
+            if (!behaviorGraphAgent.GetVariable<GameObject>(
+                    "WanderCentre",
+                    out BlackboardVariable<GameObject> wanderCentre))
+            {
+                Debug.LogError(
+                    "Goal Spawner: BehaviorGraphAgent has no WanderCentre variable.",
+                    behaviorGraphAgent
+                );
+                continue;
+            }
+
+            wanderCentre.Value = goal;
         }
     }
 }
