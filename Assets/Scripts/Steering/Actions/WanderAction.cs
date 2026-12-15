@@ -53,8 +53,8 @@ public partial class WanderAction : Action
 
         wanderBehaviour = Self.Value.GetComponent<WanderBehaviour>();
 
-        // Find the standalone Seek component, not the inherited
-        // SeekBehaviour portion of WanderBehaviour.
+        // find the standalone Seek component, not the inherited
+        // seekBehaviour portion of WanderBehaviour.
         SeekBehaviour[] behaviours =
             Self.Value.GetComponents<SeekBehaviour>();
 

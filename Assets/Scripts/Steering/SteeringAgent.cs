@@ -13,7 +13,7 @@ public class SteeringAgent : MonoBehaviour
 
     [Header("Obstacle Avoidance")]
     public LayerMask obstacleLayers;
-    [Min(0.1f)] public float obstacleDetectionDistance = 2.5f;
+    [Min(0.1f)] public float obstacleDetectionDistance = 10.0f;
     [Min(0.05f)] public float obstacleProbeRadius = 0.35f;
     [Range(15f, 80f)] public float obstacleSideProbeAngle = 45f;
     [Min(0f)] public float obstacleAvoidanceWeight = 2f;
