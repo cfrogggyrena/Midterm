@@ -38,7 +38,7 @@ public partial class WaitStateAction : Action
 
             if (animator != null)
             {
-                // Set the speed parameter to 0 to stop the walking animation
+                // set the speed parameter to 0 to stop the walking animation
                 animator.SetFloat(SpeedHash, 0f);
             }
         }

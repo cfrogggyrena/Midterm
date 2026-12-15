@@ -9,6 +9,7 @@ using Action = Unity.Behavior.Action;
 [NodeDescription(name: "Patrol State Action", story: "[Patrol] between waypoints", category: "Action", id: "f93d62946f800b30e5c8866e435a06c1")]
 public partial class PatrolStateAction : Action
 {
+    [SerializeReference] public BlackboardVariable<PatrolState> Patrol;
 private BehaviorGraphAgent behaviorGraphAgent;
 
     private BlackboardVariable<GameObject> npc;

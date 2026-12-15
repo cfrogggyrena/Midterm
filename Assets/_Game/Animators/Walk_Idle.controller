@@ -32,7 +32,7 @@ AnimatorController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Locomotion2
+  m_Name: Walk_Idle
   serializedVersion: 6
   m_AnimatorParameters:
   - m_Name: Speed
@@ -72,7 +72,7 @@ BlendTree:
     m_DirectBlendParameter: Speed
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: -203655887218126122, guid: 86b216d304ce24cea863f0900023acc9, type: 3}
+    m_Motion: {fileID: -203655887218126122, guid: 919e942cd94ca4aa195f0f25f95fb11b, type: 3}
     m_Threshold: 1
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
