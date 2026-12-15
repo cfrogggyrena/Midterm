@@ -1,6 +1,7 @@
 using System;
 using Unity.Behavior;
 using UnityEngine;
+using UnityEngine.AI;
 using Action = Unity.Behavior.Action;
 using Unity.Properties;
 
@@ -14,6 +15,8 @@ public partial class WaitStateAction : Action
     private BlackboardVariable<GameObject> npc;
 
     private Animator animator;
+    private NavMeshAgent agent;
+    private GameObject player;
 
     private float timer;
 
@@ -25,22 +28,31 @@ public partial class WaitStateAction : Action
         behaviorGraphAgent =
             GameObject.GetComponent<BehaviorGraphAgent>();
 
-        behaviorGraphAgent.BlackboardReference
-            .GetVariable<PatrolState>("Patrol", out state);
-
-        behaviorGraphAgent.BlackboardReference
-            .GetVariable<GameObject>("NPC", out npc);
-
-        if (npc != null && npc.Value != null)
+        if (behaviorGraphAgent == null ||
+            behaviorGraphAgent.BlackboardReference == null ||
+            !behaviorGraphAgent.BlackboardReference.GetVariable("Patrol", out state) ||
+            !behaviorGraphAgent.BlackboardReference.GetVariable("NPC", out npc))
         {
-            animator =
-                npc.Value.GetComponent<Animator>();
+            Debug.LogError("Wait: Required blackboard variables are missing.");
+            return Status.Failure;
+        }
 
-            if (animator != null)
-            {
-                // set the speed parameter to 0 to stop the walking animation
-                animator.SetFloat(SpeedHash, 0f);
-            }
+        if (npc.Value == null)
+        {
+            Debug.LogError("Wait: NPC blackboard variable is not assigned.");
+            return Status.Failure;
+        }
+
+        animator = npc.Value.GetComponent<Animator>();
+        agent = npc.Value.GetComponent<NavMeshAgent>();
+        player = PatrolPlayerVisibility.FindPlayer();
+
+        if (agent != null && agent.isOnNavMesh)
+            agent.isStopped = true;
+
+        if (animator != null)
+        {
+            animator.SetFloat(SpeedHash, 0f);
         }
 
         timer = 5f;
@@ -50,6 +62,16 @@ public partial class WaitStateAction : Action
 
     protected override Status OnUpdate()
     {
+        if (state == null || npc == null || npc.Value == null)
+            return Status.Failure;
+
+        if (PatrolPlayerVisibility.ShouldStartCheering(npc.Value, player))
+        {
+            Debug.Log("Wait detected the player; switching to CHEERS.", npc.Value);
+            state.Value = PatrolState.Cheers;
+            return Status.Success;
+        }
+
         timer -= Time.deltaTime;
 
         if (timer <= 0f)

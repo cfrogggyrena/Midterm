@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
@@ -10,7 +11,7 @@ using Action = Unity.Behavior.Action;
 public partial class PatrolStateAction : Action
 {
     [SerializeReference] public BlackboardVariable<PatrolState> Patrol;
-private BehaviorGraphAgent behaviorGraphAgent;
+    private BehaviorGraphAgent behaviorGraphAgent;
 
     private BlackboardVariable<GameObject> npc;
     private BlackboardVariable<GameObject> waypointContainer;
@@ -19,6 +20,7 @@ private BehaviorGraphAgent behaviorGraphAgent;
 
     private NavMeshAgent agent;
     private Animator animator;
+    private GameObject player;
 
     private Transform[] points;
 
@@ -30,17 +32,16 @@ private BehaviorGraphAgent behaviorGraphAgent;
         behaviorGraphAgent =
             GameObject.GetComponent<BehaviorGraphAgent>();
 
-        behaviorGraphAgent.BlackboardReference
-            .GetVariable<GameObject>("NPC", out npc);
-
-        behaviorGraphAgent.BlackboardReference
-            .GetVariable<GameObject>("WaypointContainer", out waypointContainer);
-
-        behaviorGraphAgent.BlackboardReference
-            .GetVariable<int>("CurrentWaypoint", out currentWaypoint);
-
-        behaviorGraphAgent.BlackboardReference
-            .GetVariable<PatrolState>("Patrol", out state);
+        if (behaviorGraphAgent == null ||
+            behaviorGraphAgent.BlackboardReference == null ||
+            !behaviorGraphAgent.BlackboardReference.GetVariable("NPC", out npc) ||
+            !behaviorGraphAgent.BlackboardReference.GetVariable("WaypointContainer", out waypointContainer) ||
+            !behaviorGraphAgent.BlackboardReference.GetVariable("CurrentWaypoint", out currentWaypoint) ||
+            !behaviorGraphAgent.BlackboardReference.GetVariable("Patrol", out state))
+        {
+            Debug.LogError("Patrol: Required blackboard variables are missing.");
+            return Status.Failure;
+        }
 
         if (npc == null || npc.Value == null)
             return Status.Failure;
@@ -54,11 +55,18 @@ private BehaviorGraphAgent behaviorGraphAgent;
         animator =
             npc.Value.GetComponent<Animator>();
 
+        player = PatrolPlayerVisibility.FindPlayer();
+
         points =
             waypointContainer.Value.GetComponentsInChildren<Transform>();
 
-        if (points.Length < 2)
+        if (agent == null || !agent.isOnNavMesh || points.Length < 2)
+        {
+            Debug.LogError("Patrol: NavMeshAgent must be on a NavMesh and have at least one waypoint.");
             return Status.Failure;
+        }
+
+        agent.isStopped = false;
 
         int targetIndex =
             Mathf.Clamp(currentWaypoint.Value + 1,
@@ -68,19 +76,32 @@ private BehaviorGraphAgent behaviorGraphAgent;
         agent.SetDestination(
             points[targetIndex].position);
 
+        if (animator != null)
+            animator.SetFloat(SpeedHash, agent.speed);
+
         return Status.Running;
     }
 
     protected override Status OnUpdate()
     {
-        if (agent == null)
+        if (agent == null || currentWaypoint == null || state == null)
             return Status.Failure;
+
+        if (PatrolPlayerVisibility.ShouldStartCheering(npc.Value, player))
+        {
+            Debug.Log("Patrol detected the player; switching to CHEERS.", npc.Value);
+            state.Value = PatrolState.Cheers;
+            return Status.Success;
+        }
 
         if (animator != null)
         {
             animator.SetFloat(
                 SpeedHash,
-                agent.velocity.magnitude);
+                Mathf.Max(
+                    agent.velocity.magnitude,
+                    agent.desiredVelocity.magnitude
+                ));
         }
 
         if (agent.pathPending)
@@ -94,11 +115,6 @@ private BehaviorGraphAgent behaviorGraphAgent;
         if (currentWaypoint.Value >= points.Length - 1)
         {
             currentWaypoint.Value = 0;
-
-            //debug timeeee *cries*
-            Debug.Log("Switching to WAIT");
-            Debug.Log(state == null);
-
             state.Value = PatrolState.Wait;
 
             return Status.Success;
@@ -112,6 +128,98 @@ private BehaviorGraphAgent behaviorGraphAgent;
 
     protected override void OnEnd()
     {
+    }
+}
+
+internal static class PatrolPlayerVisibility
+{
+    private const float SightRange = 5f;
+    private static readonly RaycastHit[] RaycastHitBuffer =
+        new RaycastHit[32];
+    private static readonly HashSet<GameObject> NPCsAlreadyCheered =
+        new HashSet<GameObject>();
+
+    public static GameObject FindPlayer()
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        if (player == null)
+        {
+            Debug.LogWarning(
+                "Patrol: No active GameObject with the Player tag was found."
+            );
+        }
+
+        return player;
+    }
+
+    public static bool ShouldStartCheering(GameObject npc, GameObject player)
+    {
+        if (!CanSeePlayer(npc, player))
+        {
+            if (npc != null)
+                NPCsAlreadyCheered.Remove(npc);
+
+            return false;
+        }
+
+        return NPCsAlreadyCheered.Add(npc);
+    }
+
+    private static bool CanSeePlayer(GameObject npc, GameObject player)
+    {
+        if (npc == null || player == null)
+            return false;
+
+        Collider playerCollider = player.GetComponentInChildren<Collider>();
+        Vector3 targetPosition = playerCollider != null
+            ? playerCollider.bounds.center
+            : player.transform.position + Vector3.up;
+        Vector3 eyePosition =
+            npc.transform.position + Vector3.up * 1.5f;
+        Vector3 toTarget = targetPosition - eyePosition;
+        float distance = toTarget.magnitude;
+
+        if (distance > SightRange)
+        {
+            return false;
+        }
+
+        if (distance <= Mathf.Epsilon)
+            return true;
+
+        int hitCount = Physics.RaycastNonAlloc(
+            eyePosition,
+            toTarget / distance,
+            RaycastHitBuffer,
+            distance,
+            Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore
+        );
+
+        Transform closestHit = null;
+        float closestDistance = float.MaxValue;
+
+        for (int i = 0; i < hitCount; i++)
+        {
+            RaycastHit hit = RaycastHitBuffer[i];
+            if (hit.collider == null ||
+                hit.transform == npc.transform ||
+                hit.transform.IsChildOf(npc.transform))
+            {
+                continue;
+            }
+
+            if (hit.distance < closestDistance)
+            {
+                closestHit = hit.transform;
+                closestDistance = hit.distance;
+            }
+        }
+
+        return closestHit == null ||
+            closestHit == player.transform ||
+            closestHit.IsChildOf(player.transform);
     }
 }
 

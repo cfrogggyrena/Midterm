@@ -34,7 +34,9 @@ MonoBehaviour:
   - rid: 8769775469187039476
   - rid: 8769775469187039487
   - rid: 8769775469187039500
-  m_VersionTimestamp: 639329431648781440
+  - rid: 8769775469187039566
+  - rid: 8769775469187039577
+  m_VersionTimestamp: 639329536042680210
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: -6271144718853731942}
   m_RuntimeGraph: {fileID: 4656539408095221438}
@@ -87,11 +89,16 @@ MonoBehaviour:
     RuntimeTypeID:
       m_Value0: 17173358260293270097
       m_Value1: 17832479003225255757
-    Variables:
-    - Name: Npc
-      Type:
-        m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      Tooltip: 
+    Variables: []
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: CheerStateAction
+    Story: cheers when it sees player
+    RuntimeTypeString: CheerStateAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 10358538462639032019
+      m_Value1: 10548113829872126903
+    Variables: []
     NamedChildren: []
     IsPlaceholder: 0
   m_Blackboards: []
@@ -105,7 +112,7 @@ MonoBehaviour:
   m_EnumDependencyCache:
     Entries:
     - EnumTypeId: PatrolState, Assembly-CSharp
-      SignatureHash: 5e9dd4d179ae57df8b08c976bbdaf1af
+      SignatureHash: 3027266332f74c53b702ce7baed2c3c4
   references:
     version: 2
     RefIds:
@@ -151,6 +158,7 @@ MonoBehaviour:
         - rid: 8769775469187039469
         - rid: 8769775469187039477
         - rid: 8769775469187039478
+        - rid: 8769775469187039567
         NodeType:
           m_SerializableType: Unity.Behavior.SwitchComposite, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         NodeTypeID:
@@ -199,7 +207,7 @@ MonoBehaviour:
     - rid: 8769775469187039475
       type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
-        Position: {x: -110.283325, y: 229.66977}
+        Position: {x: -206.28333, y: 227.66977}
         ID:
           m_Value0: 8785732288715170942
           m_Value1: 10944208367302348162
@@ -215,7 +223,7 @@ MonoBehaviour:
     - rid: 8769775469187039476
       type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
-        Position: {x: 81.716675, y: 229.66977}
+        Position: {x: -14.283325, y: 227.66977}
         ID:
           m_Value0: 9843697655193862278
           m_Value1: 10449781017217291279
@@ -359,8 +367,7 @@ MonoBehaviour:
         NodeTypeID:
           m_Value0: 17173358260293270097
           m_Value1: 17832479003225255757
-        m_FieldValues:
-        - rid: 8769775469187039503
+        m_FieldValues: []
     - rid: 8769775469187039501
       type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -380,24 +387,88 @@ MonoBehaviour:
         m_NodeModel:
           rid: 8769775469187039500
         m_Connections: []
-    - rid: 8769775469187039503
-      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+    - rid: 8769775469187039566
+      type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
-        FieldName: Npc
-        Type:
-          m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-        LocalValue:
-          rid: 8769775469187039504
-        LinkedVariable:
-          rid: -2
-    - rid: 8769775469187039504
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+        Position: {x: 321.7161, y: 235.6698}
+        ID:
+          m_Value0: 17833332075171517038
+          m_Value1: 1427100263990655810
+        Parents: []
+        PortModels:
+        - rid: 8769775469187039568
+        - rid: 8769775469187039569
+        ParentNodeID:
+          m_Value0: 165878033138759145
+          m_Value1: 10664074540989500832
+        PortName: Cheers
+        Metadata: 0000000000000002
+    - rid: 8769775469187039567
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: {fileID: 0}
+        m_Name: Cheers
+        m_PortDataFlowType: 1
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 8769775469187039468
+        m_Connections:
+        - rid: 8769775469187039568
+    - rid: 8769775469187039568
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 8769775469187039566
+        m_Connections:
+        - rid: 8769775469187039567
+    - rid: 8769775469187039569
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 8769775469187039566
+        m_Connections:
+        - rid: 8769775469187039578
+    - rid: 8769775469187039577
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 318.4361, y: 363.5057}
+        ID:
+          m_Value0: 17230473459271794984
+          m_Value1: 11551043115467062669
+        Parents: []
+        PortModels:
+        - rid: 8769775469187039578
+        - rid: 8769775469187039579
+        NodeType:
+          m_SerializableType: CheerStateAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 10358538462639032019
+          m_Value1: 10548113829872126903
+        m_FieldValues: []
+    - rid: 8769775469187039578
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 8769775469187039577
+        m_Connections:
+        - rid: 8769775469187039569
+    - rid: 8769775469187039579
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 8769775469187039577
+        m_Connections: []
 --- !u!114 &4656539408095221438
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -430,8 +501,8 @@ MonoBehaviour:
           rid: 8769775469187039353
         BlackboardGroupReferences: []
         Root:
-          rid: 8769775469187039509
-        m_VersionTimestamp: 639329431648781440
+          rid: 8769775469187039593
+        m_VersionTimestamp: 639329536042680210
     - rid: 8769775469187039353
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -514,15 +585,7 @@ MonoBehaviour:
           m_Value1: 13161370090971973122
         Name: NPC
         m_Value: {fileID: 0}
-    - rid: 8769775469187039508
-      type: {class: 'BlackboardVariable`1[[PatrolState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 0
-    - rid: 8769775469187039509
+    - rid: 8769775469187039593
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -533,10 +596,10 @@ MonoBehaviour:
         m_Parent:
           rid: -2
         m_Child:
-          rid: 8769775469187039510
+          rid: 8769775469187039594
         Repeat: 1
         AllowMultipleRepeatsPerTick: 0
-    - rid: 8769775469187039510
+    - rid: 8769775469187039594
       type: {class: SwitchComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -545,14 +608,15 @@ MonoBehaviour:
         Graph:
           rid: 8769775469187039352
         m_Parent:
-          rid: 8769775469187039509
+          rid: 8769775469187039593
         m_Children:
-        - rid: 8769775469187039511
-        - rid: 8769775469187039512
+        - rid: 8769775469187039595
+        - rid: 8769775469187039596
+        - rid: 8769775469187039597
         m_RegisteredObservers: []
         EnumVariable:
           rid: 8769775469187039461
-    - rid: 8769775469187039511
+    - rid: 8769775469187039595
       type: {class: PatrolStateAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -561,10 +625,10 @@ MonoBehaviour:
         Graph:
           rid: 8769775469187039352
         m_Parent:
-          rid: 8769775469187039510
+          rid: 8769775469187039594
         Patrol:
-          rid: 8769775469187039508
-    - rid: 8769775469187039512
+          rid: 8769775469187039598
+    - rid: 8769775469187039596
       type: {class: WaitStateAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -573,17 +637,25 @@ MonoBehaviour:
         Graph:
           rid: 8769775469187039352
         m_Parent:
-          rid: 8769775469187039510
-        Npc:
-          rid: 8769775469187039513
-    - rid: 8769775469187039513
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+          rid: 8769775469187039594
+    - rid: 8769775469187039597
+      type: {class: CheerStateAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 17230473459271794984
+          m_Value1: 11551043115467062669
+        Graph:
+          rid: 8769775469187039352
+        m_Parent:
+          rid: 8769775469187039594
+    - rid: 8769775469187039598
+      type: {class: 'BlackboardVariable`1[[PatrolState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 0
           m_Value1: 0
         Name: 
-        m_Value: {fileID: 0}
+        m_Value: 0
 --- !u!114 &6735872116016516617
 MonoBehaviour:
   m_ObjectHideFlags: 1

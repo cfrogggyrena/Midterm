@@ -5,5 +5,7 @@ using Unity.Behavior;
 public enum PatrolState
 {
 	Patrol,
-	Wait
+	Wait,
+
+	Cheers
 }
