@@ -8709,6 +8709,37 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &130009988
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 130009989}
+  m_Layer: 0
+  m_Name: Wp5
+  m_TagString: Untagged
+  m_Icon: {fileID: 3936346786652291628, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &130009989
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 130009988}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 23.03, y: -1.27, z: 3.05}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1682197156}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &146112113
 Mesh:
   m_ObjectHideFlags: 0
@@ -27585,7 +27616,7 @@ Transform:
   m_GameObject: {fileID: 429185998}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 22.49, y: -1.27, z: -9}
+  m_LocalPosition: {x: -30, y: -1.27, z: 17.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -58965,8 +58996,7 @@ Transform:
   m_LocalPosition: {x: 39.22647, y: -0.1, z: 35.00562}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1643861917}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &883779771
@@ -76184,7 +76214,7 @@ Transform:
   m_GameObject: {fileID: 1120498610}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.3, y: -1.27, z: 7.3}
+  m_LocalPosition: {x: -5.7, y: -1.27, z: -27.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -91127,6 +91157,7 @@ GameObject:
   - component: {fileID: 1342196677}
   - component: {fileID: 1342196676}
   - component: {fileID: 1342196675}
+  - component: {fileID: 1342196678}
   m_Layer: 0
   m_Name: NPC1
   m_TagString: Untagged
@@ -91143,11 +91174,11 @@ Transform:
   m_GameObject: {fileID: 1342196669}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -28.496704, y: 0.86, z: -28.75947}
+  m_LocalPosition: {x: -18.24667, y: -0.7866, z: 4.98942}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1727960222}
+  m_Father: {fileID: 1889199333}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &1342196671
 CapsuleCollider:
@@ -91166,7 +91197,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -91330,6 +91361,53 @@ MonoBehaviour:
   disable_Y_Velocity: 1
   useRootMotion: 1
   useGravity: 1
+--- !u!114 &1342196678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342196669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
+  m_Graph: {fileID: -4571096398758899724, guid: 25a138c41decb4fcc84605e3ac279613, type: 2}
+  m_BlackboardVariableOverridesList:
+  - rid: 8769775469187039555
+  - rid: 8769775469187039556
+  - rid: 8769775469187039563
+  m_OriginalGraph: {fileID: 0}
+  m_IsInitialised: 0
+  m_IsStarted: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 8769775469187039555
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 1342196669}
+    - rid: 8769775469187039556
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 4612077415459324861
+          m_Value1: 14997872757951559816
+        Name: WanderCentre
+        m_Value: {fileID: 919132149155446097, guid: e319f69126e1a4acb9588288791730f4, type: 3}
+    - rid: 8769775469187039563
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 255619550634721882
+          m_Value1: 9109492145415110593
+        Name: MaxWanderDistance
+        m_Value: 30
 --- !u!43 &1342343429
 Mesh:
   m_ObjectHideFlags: 0
@@ -96799,7 +96877,7 @@ Transform:
   m_GameObject: {fileID: 1439951152}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.3, y: -1.27, z: 12.2}
+  m_LocalPosition: {x: -21.2, y: -1.27, z: -12.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -108951,7 +109029,7 @@ Transform:
   m_GameObject: {fileID: 1606654733}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 22.49, y: -1.27, z: 17.1}
+  m_LocalPosition: {x: -17.7, y: -1.27, z: 36.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -111203,23 +111281,23 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 877140246}
+    m_TransformParent: {fileID: 1889199333}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 99a1d0bb2f1d94c369b3a11da8ed021c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.0907822
+      value: -32.223526
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99a1d0bb2f1d94c369b3a11da8ed021c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -1.6466
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99a1d0bb2f1d94c369b3a11da8ed021c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.0615196
+      value: 38.975574
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99a1d0bb2f1d94c369b3a11da8ed021c, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.3230876
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99a1d0bb2f1d94c369b3a11da8ed021c, type: 3}
       propertyPath: m_LocalRotation.x
@@ -111227,7 +111305,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99a1d0bb2f1d94c369b3a11da8ed021c, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: -0.9463691
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99a1d0bb2f1d94c369b3a11da8ed021c, type: 3}
       propertyPath: m_LocalRotation.z
@@ -111239,7 +111317,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99a1d0bb2f1d94c369b3a11da8ed021c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -142.301
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99a1d0bb2f1d94c369b3a11da8ed021c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -113659,6 +113737,7 @@ Transform:
   - {fileID: 429185999}
   - {fileID: 1439951153}
   - {fileID: 1120498611}
+  - {fileID: 130009989}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1697407067
@@ -114970,77 +115049,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &1727960220
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1727960222}
-  - component: {fileID: 1727960223}
-  m_Layer: 0
-  m_Name: SteeringController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1727960222
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1727960220}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 66.30003, y: -0.1, z: 59.27893}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1342196670}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1727960223
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1727960220}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
-  m_Graph: {fileID: -4571096398758899724, guid: 25a138c41decb4fcc84605e3ac279613, type: 2}
-  m_BlackboardVariableOverridesList:
-  - rid: 8769775469187039536
-  - rid: 8769775469187039537
-  m_OriginalGraph: {fileID: -4571096398758899724, guid: 25a138c41decb4fcc84605e3ac279613, type: 2}
-  m_IsInitialised: 0
-  m_IsStarted: 0
-  references:
-    version: 2
-    RefIds:
-    - rid: 8769775469187039536
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 1
-          m_Value1: 0
-        Name: Self
-        m_Value: {fileID: 1342196669}
-    - rid: 8769775469187039537
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 4612077415459324861
-          m_Value1: 14997872757951559816
-        Name: WanderCentre
-        m_Value: {fileID: 919132149155446097, guid: e319f69126e1a4acb9588288791730f4, type: 3}
 --- !u!1 &1728998040
 GameObject:
   m_ObjectHideFlags: 0
@@ -124709,6 +124717,39 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1889199332
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1889199333}
+  m_Layer: 0
+  m_Name: NPC's
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1889199333
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889199332}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 56.05, y: 1.5466, z: 25.53004}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1643861917}
+  - {fileID: 1342196670}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1891415481
 Mesh:
   m_ObjectHideFlags: 0
@@ -140732,4 +140773,4 @@ SceneRoots:
   - {fileID: 1460875928}
   - {fileID: 1682197156}
   - {fileID: 877140246}
-  - {fileID: 1727960222}
+  - {fileID: 1889199333}

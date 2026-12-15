@@ -185,33 +185,45 @@ public class GoalSpawner : MonoBehaviour
     {
         SteeringAgent[] steeringAgents =
             FindObjectsByType<SteeringAgent>();
+        BehaviorGraphAgent[] behaviorGraphAgents =
+            FindObjectsByType<BehaviorGraphAgent>();
 
         foreach (SteeringAgent steeringAgent in steeringAgents)
         {
-            BehaviorGraphAgent behaviorGraphAgent =
-                steeringAgent.GetComponent<BehaviorGraphAgent>();
+            bool targetAssigned = false;
 
-            if (behaviorGraphAgent == null)
+            foreach (BehaviorGraphAgent behaviorGraphAgent in behaviorGraphAgents)
+            {
+                if (!behaviorGraphAgent.GetVariable<GameObject>(
+                        "Self",
+                        out BlackboardVariable<GameObject> self) ||
+                    self.Value != steeringAgent.gameObject)
+                {
+                    continue;
+                }
+
+                if (!behaviorGraphAgent.GetVariable<GameObject>(
+                        "WanderCentre",
+                        out BlackboardVariable<GameObject> wanderCentre))
+                {
+                    Debug.LogError(
+                        "Goal Spawner: BehaviorGraphAgent has no WanderCentre variable.",
+                        behaviorGraphAgent
+                    );
+                    continue;
+                }
+
+                wanderCentre.Value = goal;
+                targetAssigned = true;
+            }
+
+            if (!targetAssigned)
             {
                 Debug.LogError(
-                    "Goal Spawner: A SteeringAgent is missing its BehaviorGraphAgent.",
+                    "Goal Spawner: No BehaviorGraphAgent has a Self variable referencing this SteeringAgent's GameObject.",
                     steeringAgent
                 );
-                continue;
             }
-
-            if (!behaviorGraphAgent.GetVariable<GameObject>(
-                    "WanderCentre",
-                    out BlackboardVariable<GameObject> wanderCentre))
-            {
-                Debug.LogError(
-                    "Goal Spawner: BehaviorGraphAgent has no WanderCentre variable.",
-                    behaviorGraphAgent
-                );
-                continue;
-            }
-
-            wanderCentre.Value = goal;
         }
     }
 }
