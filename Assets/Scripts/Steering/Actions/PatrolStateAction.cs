@@ -166,7 +166,7 @@ internal static class PatrolPlayerVisibility
         return NPCsAlreadyCheered.Add(npc);
     }
 
-    private static bool CanSeePlayer(GameObject npc, GameObject player)
+    internal static bool CanSeePlayer(GameObject npc, GameObject player)
     {
         if (npc == null || player == null)
             return false;

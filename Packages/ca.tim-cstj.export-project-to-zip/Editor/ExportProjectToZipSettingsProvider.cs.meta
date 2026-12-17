@@ -13,6 +13,6 @@ AssetOrigin:
   serializedVersion: 1
   productId: 243983
   packageName: Export Project to Zip
-  packageVersion: 1.1.6
+  packageVersion: 1.1.7
   assetPath: Packages/ca.tim-cstj.export-project-to-zip/Editor/ExportProjectToZipSettingsProvider.cs
-  uploadId: 884286
+  uploadId: 1037354

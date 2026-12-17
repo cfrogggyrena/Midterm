@@ -39,6 +39,7 @@ public class SettingsManager : MonoBehaviour
         PlayerPrefs.DeleteKey("BestRun");
         PlayerPrefs.DeleteKey("GamesPlayed");
         NpcClickCounter.ResetTotalClicks();
+        PatrolWatchStats.Reset();
 
         resetCompleted.SetActive(true);
         StartCoroutine(ResetTextErase()); //call coroutine to go home

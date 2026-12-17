@@ -11,16 +11,20 @@ public class MenuManager : MonoBehaviour
     // public TMP_Text bestRunText;
     // public TMP_Text gamesPlayedText;
     public TMP_Text npcClickCountText;
+    public TMP_Text npcWatchCountText;
 
     private void OnEnable()
     {
         NpcClickCounter.TotalClicksChanged += UpdateNpcClickCount;
+        PatrolWatchStats.CountChanged += UpdateNpcWatchCount;
         UpdateNpcClickCount(NpcClickCounter.TotalClicks);
+        UpdateNpcWatchCount(PatrolWatchStats.TotalWatches);
     }
 
     private void OnDisable()
     {
         NpcClickCounter.TotalClicksChanged -= UpdateNpcClickCount;
+        PatrolWatchStats.CountChanged -= UpdateNpcWatchCount;
     }
 
     public void goToGame()
@@ -54,6 +58,7 @@ public class MenuManager : MonoBehaviour
         //     PlayerPrefs.GetInt("GamesPlayed", 0);
 
         UpdateNpcClickCount(NpcClickCounter.TotalClicks);
+        UpdateNpcWatchCount(PatrolWatchStats.TotalWatches);
     }
 
     // Update is called once per frame
@@ -66,12 +71,26 @@ public class MenuManager : MonoBehaviour
     {
         if (npcClickCountText != null)
         {
-            npcClickCountText.text = $"{totalClicks}";
+            npcClickCountText.text =
+                $"NPC clicks: {totalClicks}\n" +
+                $"NPC encounters: {PatrolWatchStats.TotalWatches}";
         }
     }
 
     private void UpdateNpcClickCount(NpcClickCounter clickedNpc, int totalClicks)
     {
         UpdateNpcClickCount(totalClicks);
+    }
+
+    private void UpdateNpcWatchCount(int totalWatches)
+    {
+        if (npcWatchCountText != null)
+        {
+            npcWatchCountText.text = $"NPC encounters: {totalWatches}";
+        }
+        else
+        {
+            UpdateNpcClickCount(NpcClickCounter.TotalClicks);
+        }
     }
 }

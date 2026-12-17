@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     // UI vars
     public TMP_Text timerText;
     public TMP_Text npcClickCountText;
+    public TMP_Text npcWatchCountText;
     public GameObject levelCompleteText;
 
     // timer var
@@ -21,12 +22,15 @@ public class GameManager : MonoBehaviour
     private void OnEnable()
     {
         NpcClickCounter.TotalClicksChanged += UpdateNpcClickCount;
+        PatrolWatchStats.CountChanged += UpdateNpcWatchCount;
         UpdateNpcClickCount(NpcClickCounter.TotalClicks);
+        UpdateNpcWatchCount(PatrolWatchStats.TotalWatches);
     }
 
     private void OnDisable()
     {
         NpcClickCounter.TotalClicksChanged -= UpdateNpcClickCount;
+        PatrolWatchStats.CountChanged -= UpdateNpcWatchCount;
     }
 
     void Start()
@@ -72,13 +76,27 @@ public class GameManager : MonoBehaviour
     {
         if (npcClickCountText != null)
         {
-            npcClickCountText.text = $"Total NPC clicks: {totalClicks}";
+            npcClickCountText.text =
+                $"Total NPC clicks: {totalClicks}\n" +
+                $"NPC encounters: {PatrolWatchStats.TotalWatches}";
         }
     }
 
     private void UpdateNpcClickCount(NpcClickCounter clickedNpc, int totalClicks)
     {
         UpdateNpcClickCount(totalClicks);
+    }
+
+    private void UpdateNpcWatchCount(int totalWatches)
+    {
+        if (npcWatchCountText != null)
+        {
+            npcWatchCountText.text = $"NPC encounters: {totalWatches}";
+        }
+        else
+        {
+            UpdateNpcClickCount(NpcClickCounter.TotalClicks);
+        }
     }
 
     //funtion for when level is completed
