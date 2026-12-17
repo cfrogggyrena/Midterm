@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
 {
     // UI vars
     public TMP_Text timerText;
+    public TMP_Text npcClickCountText;
     public GameObject levelCompleteText;
 
     // timer var
@@ -16,6 +17,17 @@ public class GameManager : MonoBehaviour
     //game states
     private bool gameFinished = false;
     private bool timerRunning = false;
+
+    private void OnEnable()
+    {
+        NpcClickCounter.TotalClicksChanged += UpdateNpcClickCount;
+        UpdateNpcClickCount(NpcClickCounter.TotalClicks);
+    }
+
+    private void OnDisable()
+    {
+        NpcClickCounter.TotalClicksChanged -= UpdateNpcClickCount;
+    }
 
     void Start()
     {
@@ -54,6 +66,19 @@ public class GameManager : MonoBehaviour
         //show current time immediately
         timerText.text =
             Mathf.CeilToInt(timeRemaining).ToString();
+    }
+
+    private void UpdateNpcClickCount(int totalClicks)
+    {
+        if (npcClickCountText != null)
+        {
+            npcClickCountText.text = $"Total NPC clicks: {totalClicks}";
+        }
+    }
+
+    private void UpdateNpcClickCount(NpcClickCounter clickedNpc, int totalClicks)
+    {
+        UpdateNpcClickCount(totalClicks);
     }
 
     //funtion for when level is completed
