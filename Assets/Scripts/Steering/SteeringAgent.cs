@@ -1,12 +1,14 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
-using System.Diagnostics;
 
 
 [RequireComponent(typeof(CharacterController))]
 public class SteeringAgent : MonoBehaviour
 {
+    private static readonly int SpeedParameter = Animator.StringToHash("Speed");
+    private const float AnimationDampTime = 0.1f;
+
     public float mass = 1.0f;
     public float maxSpeed = 1.0f;
     public float maxForce = 10.0f;
@@ -36,21 +38,52 @@ public class SteeringAgent : MonoBehaviour
     private Animator animator; 
     private CharacterController characterController;
 
-    void Start()
+    private void Awake()
     {
         animator = GetComponent<Animator>();
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
 
         if(animator == null)
         {
             useRootMotion = false;
         }
-        characterController = GetComponent<CharacterController>();
+        else if (!HasFloatParameter(animator, SpeedParameter))
+        {
+            Debug.LogError(
+                "SteeringAgent: The Animator Controller must have a float parameter named 'Speed'.",
+                this
+            );
+            animator = null;
+            useRootMotion = false;
+        }
 
+        characterController = GetComponent<CharacterController>();
+    }
+
+    void Start()
+    {
         steeringBehaviours.AddRange(GetComponentsInChildren<SteeringBehaviourBase>());
         foreach(SteeringBehaviourBase behaviour in steeringBehaviours)
         {
             behaviour.steeringAgent = this;
         }
+    }
+
+    private static bool HasFloatParameter(Animator targetAnimator, int parameterHash)
+    {
+        foreach (AnimatorControllerParameter parameter in targetAnimator.parameters)
+        {
+            if (parameter.nameHash == parameterHash &&
+                parameter.type == AnimatorControllerParameterType.Float)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private Vector3 CalculateSteeringForce()
@@ -201,7 +234,12 @@ public class SteeringAgent : MonoBehaviour
             velocity = Vector3.zero;
             if(animator != null)
             {
-                animator.SetFloat("Speed", 0.0f);
+                animator.SetFloat(
+                    SpeedParameter,
+                    0.0f,
+                    AnimationDampTime,
+                    Time.deltaTime
+                );
             }
         }
         else
@@ -220,7 +258,15 @@ public class SteeringAgent : MonoBehaviour
             float speed = velocity.magnitude;
             if (animator != null)
             {
-                animator.SetFloat("Speed", speed);
+                float normalizedSpeed = maxSpeed > Mathf.Epsilon
+                    ? Mathf.Clamp01(speed / maxSpeed)
+                    : 0f;
+                animator.SetFloat(
+                    SpeedParameter,
+                    normalizedSpeed,
+                    AnimationDampTime,
+                    Time.deltaTime
+                );
             }
 
 
@@ -268,23 +314,27 @@ public class SteeringAgent : MonoBehaviour
 
     private void OnAnimatorMove()
     {
-
-        if (Time.deltaTime > 0.0f && useRootMotion == true)
+        if (!useRootMotion || animator == null || Time.deltaTime <= 0.0f)
         {
-            Vector3 animationVelocity = animator.deltaPosition / Time.deltaTime;
-            if (characterController != null)
-            {
-                characterController.Move((transform.forward * animationVelocity.magnitude) * Time.deltaTime);
-            }
-            else
-            {
-                transform.position += (transform.forward * animationVelocity.magnitude) * Time.deltaTime;
-            }
+            return;
+        }
 
-            if (useGravity == true)
-            {
-                characterController.Move(Physics.gravity * Time.deltaTime);
-            }
+        Vector3 animationVelocity = animator.deltaPosition / Time.deltaTime;
+        if (characterController != null)
+        {
+            characterController.Move(
+                transform.forward * animationVelocity.magnitude * Time.deltaTime
+            );
+        }
+        else
+        {
+            transform.position +=
+                transform.forward * animationVelocity.magnitude * Time.deltaTime;
+        }
+
+        if (useGravity && characterController != null)
+        {
+            characterController.Move(Physics.gravity * Time.deltaTime);
         }
     }
 
