@@ -30,8 +30,8 @@ public class GameManager : MonoBehaviour
 
         // FOR MIDTERM:
         //doesnt start counting until animation for cameras is done lol (i almost forgot about this)
-        // if (!timerRunning)
-        //     return;
+        if (!timerRunning)
+            return;
 
         //countdown
         timeRemaining -= Time.deltaTime;

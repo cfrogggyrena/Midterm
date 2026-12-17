@@ -4,6 +4,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using Unity.Cinemachine;
+using Unity.Behavior;
+using UnityEngine.AI;
 
 public class CameraController : MonoBehaviour
 {
@@ -11,8 +13,18 @@ public class CameraController : MonoBehaviour
 
     public int currentCameraIndex = 0;
 
+    private readonly List<Behaviour> pausedNpcControllers = new List<Behaviour>();
+    private readonly List<bool> npcControllerEnabledStates = new List<bool>();
+    private readonly List<NavMeshAgent> pausedNavMeshAgents = new List<NavMeshAgent>();
+    private readonly List<bool> navMeshStoppedStates = new List<bool>();
+    private readonly List<Animator> pausedNpcAnimators = new List<Animator>();
+    private readonly List<float> animatorSpeedStates = new List<float>();
+    private readonly HashSet<Animator> trackedNpcAnimators = new HashSet<Animator>();
+
     //define player controller to use
-    public MainPlayerController playerController;
+    // public MainPlayerController playerController;
+
+
     //define game manager to use
 
 
@@ -49,8 +61,11 @@ public class CameraController : MonoBehaviour
     //coroutine to switch between camera animations
     private IEnumerator playCamerasStart()
     {
+        PauseNpcs();
+
         //disables player controller so user doesnt move while the animation goes
-        playerController.enabled = false;
+        //commented since it makes the player try to move in place while animation is playing lol
+        // playerController.enabled = false;
 
         //Disable all cameras
         foreach(var camera in cameras)
@@ -77,13 +92,99 @@ public class CameraController : MonoBehaviour
         //Gameplay camera active (will be the only one staying active after)
         cameras[3].gameObject.SetActive(true);
 
-        playerController.enabled = true; //controller comes back to work
+        ResumeNpcs();
+
+        //playerController.enabled = true; //controller comes back to work
 
         GameManager gameManager = FindAnyObjectByType<GameManager>();
 
         if (gameManager != null)
         {
             gameManager.StartTimer();
+        }
+    }
+
+    private void PauseNpcs()
+    {
+        foreach (SteeringAgent agent in FindObjectsByType<SteeringAgent>())
+        {
+            PauseNpcController(agent);
+        }
+
+        foreach (BehaviorGraphAgent agent in FindObjectsByType<BehaviorGraphAgent>())
+        {
+            PauseNpcController(agent);
+        }
+
+        foreach (NavMeshAgent agent in FindObjectsByType<NavMeshAgent>())
+        {
+            if (agent.CompareTag("Player"))
+            {
+                continue;
+            }
+
+            pausedNavMeshAgents.Add(agent);
+            navMeshStoppedStates.Add(agent.isStopped);
+            if (agent.isOnNavMesh)
+            {
+                agent.isStopped = true;
+            }
+
+            PauseNpcAnimator(agent.GetComponentInChildren<Animator>());
+        }
+    }
+
+    private void PauseNpcController(Behaviour controller)
+    {
+        if (controller.CompareTag("Player"))
+        {
+            return;
+        }
+
+        pausedNpcControllers.Add(controller);
+        npcControllerEnabledStates.Add(controller.enabled);
+        controller.enabled = false;
+
+        PauseNpcAnimator(controller.GetComponentInChildren<Animator>());
+    }
+
+    private void PauseNpcAnimator(Animator animator)
+    {
+        if (animator == null || !trackedNpcAnimators.Add(animator))
+        {
+            return;
+        }
+
+        pausedNpcAnimators.Add(animator);
+        animatorSpeedStates.Add(animator.speed);
+        animator.speed = 0f;
+    }
+
+    private void ResumeNpcs()
+    {
+        for (int i = 0; i < pausedNavMeshAgents.Count; i++)
+        {
+            NavMeshAgent agent = pausedNavMeshAgents[i];
+            if (agent != null && agent.isOnNavMesh)
+            {
+                agent.isStopped = navMeshStoppedStates[i];
+            }
+        }
+
+        for (int i = 0; i < pausedNpcAnimators.Count; i++)
+        {
+            if (pausedNpcAnimators[i] != null)
+            {
+                pausedNpcAnimators[i].speed = animatorSpeedStates[i];
+            }
+        }
+
+        for (int i = 0; i < pausedNpcControllers.Count; i++)
+        {
+            if (pausedNpcControllers[i] != null)
+            {
+                pausedNpcControllers[i].enabled = npcControllerEnabledStates[i];
+            }
         }
     }
 
